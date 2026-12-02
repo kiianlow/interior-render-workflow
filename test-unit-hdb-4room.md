@@ -1,10 +1,11 @@
 # Worked Example: HDB 4-Room BTO, 10th Floor
 
-A full run of START-HERE 3.0.0 on one unit, in wabi-sabi (style 04). Nine rooms, eleven shots. Use it as a model of what each block should look like.
+A full run of START-HERE 3.0.1 on one unit, in wabi-sabi (style 04). Nine rooms, eleven shots. Use it as a model of what each block should look like.
 
 Status:
 - Built from the audit brief's reading of the plan (12 Nov 2026) and its printed dimensions.
-- Not yet checked against the plan image itself. Treat every "est" value and every item under Uncertain as open.
+- Checked against the plan image on 19 Nov 2026. That check found three errors, fixed in 3.0.1. The Main Bedroom entry passage is about 1.5 m wide, not 1.0 m. D9 is roughly centred on its wall. Bath 2 has a wall-hung D-shaped basin next to its door.
+- Treat every "est" value and every item under Uncertain as open.
 - Geometry for every shot is in `test-unit-hdb-4room.json`. Run `python3 fov.py test-unit-hdb-4room.json` to reproduce the visibility results below.
 
 To reuse the Unit Lock in ChatGPT, check it against the plan first, then paste it under the kickoff. ChatGPT then skips the Unit Check.
@@ -25,8 +26,8 @@ Doors and openings:
 | D5  | Corridor to Bath/W.C.2       | Bath 2 plan-up wall, plan-right end                                                     | Door swings in, floor drop |
 | D6  | Corridor to Bedroom 3        | Bedroom 3 plan-down wall, plan-left end, hinge at the party wall                         | Door swings in |
 | D7  | Corridor to Bedroom 2        | Bedroom 2 plan-down wall, plan-right end, in a recess, hinge at the party wall           | Door swings in |
-| D8  | Corridor to Main Bedroom     | Plan-right end wall of the Main Bedroom entry passage, at the plan-left end of the corridor | Door swings in toward plan-left |
-| D9  | Main Bedroom to Bath/W.C.1   | Bath 1 plan-up wall, plan-right end, inside the entry passage                           | Door swings in, floor drop |
+| D8  | Corridor to Main Bedroom     | Plan-right end wall of the Main Bedroom entry passage, plan-down side (est), at the plan-left end of the corridor | Door swings in toward plan-left |
+| D9  | Main Bedroom to Bath/W.C.1   | Bath 1 plan-up wall, roughly centred, about 0.7 m of wall to its plan-right, inside the entry passage | Door swings in, floor drop |
 | D10 | Kitchen to Service Yard      | Kitchen plan-left wall, toward the plan-down end (est)                                  | Door or opening, floor drop |
 
 Windows:
@@ -43,11 +44,11 @@ Windows:
 Rooms:
 | Printed label        | Width x length (m)                                   | Notes |
 | LIVING/ DINING       | 3.25 x 7.15                                          | Long axis plan-up to plan-down. Ratio about 1 to 2.2 |
-| MAIN BEDROOM         | Main room about 4.6 x 2.9, plus an entry passage 1.0 x 2.6 est | Ensuite takes the plan-right lower corner |
+| MAIN BEDROOM         | Main room about 4.6 x 2.9, plus an entry passage about 1.5 x 2.6 est | Ensuite takes the plan-right lower corner |
 | BEDROOM 2            | about 3.4 x 3.85                                     | Door in a small recess |
 | BEDROOM 3            | about 2.8 x 3.9                                      | |
 | BATH/W.C.1           | about 2.4 x 1.6 est                                  | Ensuite. Door from the Main Bedroom passage |
-| BATH/W.C.2           | about 1.6 x 2.3 est                                  | Door from the corridor |
+| BATH/W.C.2           | about 1.6 x 2.3 est                                  | Door from the corridor. Wall-hung D-shaped basin on the shelter-side wall, next to the door (position est) |
 | HOUSEHOLD SHELTER    | 2.3 x 2.1 outer, about 1.6 x 1.4 inside est         | Thick RC walls, no window |
 | KITCHEN              | 3.2 x 2.3                                            | No cabinetry on the plan |
 | SERVICE YARD         | about 2.4 x 1.4 est                                  | Louvres on the plan-down side |
@@ -60,7 +61,7 @@ Uncertain:
 - Recess strip about 0.7 m between the kitchen opening and the main door. Rendered as plain wall with a shallow recess.
 - A/C ledge below Bath 1, a small shaft beside Bath 1 and Bath 2, a small element at the yard's plan-down right corner. Outdoor or hidden. Not rendered.
 - Shelter vent positions. Not marked in this reading. Add them if the plan shows them.
-- Basin in Bath 2. Not in this reading. Check the plan.
+- Main Bedroom passage: which side takes the extra 0.5 m, and where D8 sits on the end wall. Read as the Bedroom 2 side, with D8 on the plan-down side in line with the corridor (est). This reading shows the sliver of W6 from D8 that the plan check found. If it holds, Bedroom 2 is about 0.5 m shallower over the passage. Check its depth.
 ```
 
 ## Style Lock
@@ -213,21 +214,24 @@ Out of frame: W1 (behind the camera), the near 1.8 m of both side walls
 
 ```text
 CAMERA LOCK
-Entry: D8, plan-right end wall of the entry passage. Camera in the doorway
+Entry: D8, plan-right end wall of the entry passage, plan-down side. Camera in the doorway
 Heading: plan-left
 Lens: 20 mm, eye level 1.4 m, landscape, verticals straight
 
 ROOM MAP: MAIN BEDROOM
-Size: entry passage 1.0 m wide x 2.6 m long, opening into a main room about 2.9 m deep x 4.6 m wide. The camera looks down the passage.
+Size: entry passage about 1.5 m wide x 2.6 m long, opening into a main room about 2.9 m deep x 4.6 m wide. The camera looks down the passage.
 LEFT (plan-down), near to far:
-  0.2 to 1.0 m  D9 door to Bath 1, partly at the left edge
-  1.0 to 2.6 m  Bath 1 wall, solid
+  0.2 to 0.9 m  Bath 1 wall, solid, partly at the left edge
+  0.9 to 1.7 m  D9 door to Bath 1
+  1.7 to 2.6 m  Bath 1 wall, solid
   beyond 2.6 m  the main room opens to the left, hidden by the bath wall
 AHEAD (plan-left), left to right:
   far wall, solid RC, no window, about 5.4 m away. Only the slice seen through the passage end
 RIGHT (plan-up), near to far:
-  0.0 to 2.6 m  wall shared with Bedroom 2, solid, ending at the RC corner
-Out of frame: W6 (hidden behind the Bedroom 2 wall), the main room's plan-down wall
+  0.0 to 2.6 m  wall shared with Bedroom 2, solid, ending at the RC corner. In frame from about 1.2 m on
+  3.5 to 4.5 m  W6 2-leaf casement, its far part only, seen past the RC corner
+  4.5 to 5.4 m  solid wall to the far corner
+Out of frame: the near part of W6 and the wall beside the corner (hidden behind the Bedroom 2 wall), the main room's plan-down wall
 ```
 
 ```json
@@ -235,10 +239,11 @@ Out of frame: W6 (hidden behind the Bedroom 2 wall), the main room's plan-down w
   "task": "One photorealistic interior photograph, landscape.",
   "plan_usage": "The attached floor plan is a layout reference only. Find the room labelled MAIN BEDROOM. Do not render the plan, labels, dimension lines or a top-down view.",
   "room": "Main bedroom of a Singapore HDB 4-room flat, 10th floor, seen from its door.",
-  "proportions": "The door opens into a narrow entry passage 1.0 m wide and 2.6 m long. At its end the bedroom opens up, about 2.9 m deep and 4.6 m wide, mostly to the left and out of sight. Ceiling about 2.6 m. Only a slice of the bedroom shows through the end of the passage.",
-  "camera": "Standing in the bedroom doorway, eye level 1.4 m, 20 mm lens, looking straight down the passage. Verticals straight.",
+  "proportions": "The door opens into an entry passage 1.5 m wide and 2.6 m long. At its end the bedroom opens up, about 2.9 m deep and 4.6 m wide, mostly to the left and out of sight. Ceiling about 2.6 m. Only a slice of the bedroom shows through the end of the passage.",
+  "camera": "Standing in the bedroom doorway toward its left side, about 0.5 m from the left wall and 1.0 m from the right wall, eye level 1.4 m, 20 mm lens, looking straight down the passage. Verticals straight.",
   "left_wall_near_to_far": [
-    "Closed timber door to the ensuite bathroom, partly visible at the left edge, 0.2 to 1.0 m away",
+    "Solid plain wall, partly visible at the left edge, to 0.9 m",
+    "Closed timber door to the ensuite bathroom, 0.9 to 1.7 m away",
     "Solid plain wall to 2.6 m, where the passage ends"
   ],
   "ahead_left_to_right": [
@@ -246,7 +251,9 @@ Out of frame: W6 (hidden behind the Bedroom 2 wall), the main room's plan-down w
     "Queen bed with its headboard against that wall, left of centre, partly hidden by the corner of the left wall"
   ],
   "right_wall_near_to_far": [
-    "Solid plain wall from the camera to 2.6 m, ending at a square concrete corner"
+    "Solid plain wall along the right edge, from about 1.2 m ahead to 2.6 m, ending at a square concrete corner",
+    "Past the corner, in the bedroom: the far part of a white aluminium casement window, 3.5 to 4.5 m away, sheer linen curtains",
+    "Solid plain wall from the window to the far corner"
   ],
   "furniture": [
     "Queen bed 1.5 x 1.9 m with linen bedding in sand and clay, headboard against the far wall",
@@ -255,11 +262,11 @@ Out of frame: W6 (hidden behind the Bedroom 2 wall), the main room's plan-down w
     "One small framed artwork on the right passage wall"
   ],
   "style": "Wabi-sabi: warm greige limewash-effect walls with visible texture, natural white oak floor, solid white oak furniture, linen and raw cotton in sand, clay and charcoal, unglazed stoneware, dried branches in ceramic vases, matte black and aged bronze metal.",
-  "light_and_view": "Soft late-morning daylight falling into the bedroom from a window out of sight on the right, lamps warm 3000 K. Flat ceiling with a slim surface light, no cove lighting.",
+  "light_and_view": "Soft late-morning daylight through the window on the right, past the passage, lamps warm 3000 K. Flat ceiling with a slim surface light, no cove lighting. View: neighbouring HDB blocks and treetops, slightly hazy.",
   "must_hold": [
-    "Narrow passage first, bedroom beyond. The room does not open up until 2.6 m",
-    "Bathroom door on the left, right next to the camera",
-    "No window in view. The far wall is solid"
+    "Passage first, bedroom beyond. The room does not open up until 2.6 m",
+    "Bathroom door on the left, 0.9 to 1.7 m from the camera",
+    "Only a sliver of window, on the right past the corner. The far wall is solid"
   ],
   "quality": "Professional real estate photography, true-to-scale furniture, natural materials with real texture, contact shadows. No text, logos or watermarks. No added windows, doors or openings."
 }
@@ -267,7 +274,7 @@ Out of frame: W6 (hidden behind the Bedroom 2 wall), the main room's plan-down w
 
 ## Main Bedroom, shot B: from the end of the passage
 
-Added because shot A cannot show the bed or the window. Use it as the room's hero shot.
+Added because shot A shows only part of the bed and a sliver of the window. Use it as the room's hero shot.
 
 ```text
 CAMERA LOCK
@@ -428,19 +435,19 @@ Out of frame: the near part of the right wall
 
 ```text
 CAMERA LOCK
-Entry: D9 from the Main Bedroom passage, Bath 1 plan-up wall, plan-right end
+Entry: D9 from the Main Bedroom passage, Bath 1 plan-up wall, roughly centred
 Heading: plan-down
 Lens: 16 mm, eye level 1.4 m, landscape, verticals straight
 
 ROOM MAP: BATH/W.C.1
 Size: about 2.4 m wide x 1.6 m deep est. The camera looks across the short axis.
 LEFT (plan-right), near to far:
-  wall toward Bath 2 and the shaft. Basin drawn near the door. Partly at the left edge
+  wall toward Bath 2 and the shaft. Only its far 0.5 m is in frame, at the left edge
 AHEAD (plan-down), left to right:
   WC on this wall, position as drawn. Shower drop zone at the right end, partly at the right edge
-RIGHT (plan-left):
-  wall shared with the Main Bedroom. Out of frame
-Out of frame: the right wall, even at 16 mm
+RIGHT (plan-left), near to far:
+  wall shared with the Main Bedroom, shower side. Only its far 0.3 m is in frame, at the right edge
+Out of frame: the basin drawn near the door on the left wall, the near part of both side walls
 ```
 
 ```json
@@ -448,20 +455,22 @@ Out of frame: the right wall, even at 16 mm
   "task": "One photorealistic interior photograph, landscape.",
   "plan_usage": "The attached floor plan is a layout reference only. Find the room labelled BATH/W.C.1. Do not render the plan, labels, dimension lines or a top-down view.",
   "room": "Ensuite bathroom of the main bedroom in a Singapore HDB 4-room flat.",
-  "proportions": "The room is about 2.4 m wide and 1.6 m deep. The camera stands in the doorway at the left end of the near wall, so the room extends to the right. Small room, show no more floor than this.",
+  "proportions": "The room is about 2.4 m wide and 1.6 m deep. The camera stands in the doorway near the middle of the near wall and faces across the room. Small room, show no more floor than this.",
   "camera": "Standing in the doorway, eye level 1.4 m, 16 mm lens, facing the far wall 1.5 m away. Verticals straight.",
   "left_wall_near_to_far": [
-    "Tiled wall beside the camera with a wall-hung basin and mirror near the door, partly visible at the left edge"
+    "Plain tiled wall, only its far end visible at the left edge"
   ],
   "ahead_left_to_right": [
     "Far wall 1.5 m away with the WC against it, where the plan draws it",
     "Shower area at the right end behind a clear glass screen, floor stepping down slightly, partly visible at the right edge"
   ],
-  "furniture": [
-    "Linen towels in sand and clay on a matte black rail",
-    "Small stoneware tray and a small plant on the basin"
+  "right_wall_near_to_far": [
+    "Tiled wall inside the shower area, only its far end visible at the right edge"
   ],
-  "style": "Wabi-sabi: honed grey microcement-look tiles on floor and walls, white oak vanity, stoneware basin, aged bronze tapware, linen towels in sand and clay.",
+  "furniture": [
+    "Linen towels in sand and clay on a matte black rail"
+  ],
+  "style": "Wabi-sabi: honed grey microcement-look tiles on floor and walls, aged bronze tapware, linen towels in sand and clay.",
   "light_and_view": "Soft warm light from a slim ceiling light at 3000 K. No daylight source in view.",
   "must_hold": [
     "No window",
@@ -483,13 +492,14 @@ Lens: 20 mm, eye level 1.4 m, landscape, verticals straight
 ROOM MAP: BATH/W.C.2
 Size: about 1.6 m wide x 2.3 m long est. The camera looks down the long axis.
 LEFT (plan-right), near to far:
-  wall shared with the Household Shelter, solid, at the camera's shoulder
+  0.0 to 0.5 m  wall-hung D-shaped basin next to the door, beside the camera
+  0.5 to 2.3 m  wall shared with the Household Shelter, solid. In frame from about 0.6 m on
 AHEAD (plan-down), left to right:
   far wall 2.2 m away. WC toward the right end
 RIGHT (plan-left), near to far:
   wall shared with Bath 1, solid. Only its far 0.9 m is in frame
 Floor: shower drop zone in the middle of the room
-Out of frame: the near part of the right wall
+Out of frame: the basin (beside the camera, below and left of the frame), the near part of the right wall
 ```
 
 ```json
@@ -500,7 +510,7 @@ Out of frame: the near part of the right wall
   "proportions": "The room is about 1.6 m wide and 2.3 m deep. The camera stands in the doorway at the left end of the near wall and looks down the length of the room. Small room, show no more floor than this.",
   "camera": "Standing in the doorway, eye level 1.4 m, 20 mm lens, facing the far wall 2.2 m away. Verticals straight.",
   "left_wall_near_to_far": [
-    "Tiled wall right beside the camera, running straight to the far corner"
+    "Plain tiled wall along the left edge, from about 0.6 m ahead to the far corner"
   ],
   "ahead_left_to_right": [
     "Shower area in the middle of the room with a clear glass screen and a slight floor drop",
@@ -510,10 +520,9 @@ Out of frame: the near part of the right wall
     "Tiled wall, its far part visible at the right edge"
   ],
   "furniture": [
-    "Linen towels in sand and clay on a matte black rail",
-    "Small stoneware tray and a small plant"
+    "Linen towels in sand and clay on a matte black rail"
   ],
-  "style": "Wabi-sabi: honed grey microcement-look tiles on floor and walls, white oak vanity, stoneware basin, aged bronze tapware, linen towels in sand and clay.",
+  "style": "Wabi-sabi: honed grey microcement-look tiles on floor and walls, aged bronze tapware, linen towels in sand and clay.",
   "light_and_view": "Soft warm light from a slim ceiling light at 3000 K. No daylight source in view.",
   "must_hold": [
     "No window",
@@ -678,9 +687,9 @@ Out of frame: the small element at the plan-down right corner (uncertain)
 
 ## Differences from the audit brief's answer key
 
-Every wall mapping (left, right, ahead) matches the key for all nine rooms. Four readings differ. Each comes from the brief's own numbers, not from a new reading of the plan.
+Every wall mapping (left, right, ahead) matches the key for all nine rooms. Four readings differed in 3.0.0. Each came from the brief's own numbers, not from a new reading of the plan. The plan check of 19 Nov 2026 settled item 2 in favour of the key. Items 1, 3 and 4 still stand.
 
 1. Kitchen doorway in Living shot B. The key lists it at the far end of the right wall. The door graph puts D2 in the Kitchen's plan-up wall, which is the Living's entrance wall, and the key's own angles (+5 to +13 degrees, facing the camera) agree. It is in the far wall, at its right end.
-2. W6 in the Main Bedroom shot from the door. The key says partly visible. By the key's own angles (+18 to +26 degrees) and the 1 m passage width, the sight line crosses the Bedroom 2 wall first. The key's method checks angles only, not walls. W6 is left out of shot A, and shot B was added to show it.
+2. W6 in the Main Bedroom shot from the door. The key says partly visible. Version 3.0.0 left it out, because with the brief's 1.0 m passage the sight line crosses the Bedroom 2 wall first. The plan check found the passage about 1.5 m wide, so the key was right. From 3.0.1 the far part of W6 is in shot A, at +17 to +22 degrees. Shot B stays the hero shot.
 3. W5 in Bedroom 2. On the correct wall, but 57 to 65 degrees left of the camera axis, outside a 20 mm frame. Left out of the prompt. A diagonal heading brings it in.
 4. Corridor opening D3. The key says 2.2 to 3.3 m from the main door. The printed dimensions (2100 shelter wall, 1000 opening) give 2.1 to 3.1 m. Within tolerance. The printed values are used.

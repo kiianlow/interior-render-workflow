@@ -2,7 +2,7 @@
 
 Notes for Claude when editing this repo. ChatGPT never reads this file.
 
-Last updated 18 Nov 2026, at repo version 3.0.0.
+Last updated 2 Dec 2026, at repo version 3.0.1.
 
 ## What this repo is
 
@@ -30,6 +30,6 @@ Sister repo: kiianlow/interior-reimagine-workflow (restyles real room photos). S
 
 ## Open items
 
-- The worked example has not been checked against the plan image. See its Differences section.
-- No field test of 3.0.0 in ChatGPT yet. Unknown: whether ChatGPT applies the heading table and the k values reliably, and whether it reads a camera marker.
+- The worked example was checked against the plan image on 19 Nov 2026. Its three fixes are in 3.0.1. Every "est" value and Uncertain item in it is still open, including which side of the Main Bedroom passage takes the extra 0.5 m.
+- No field test of 3.0.x in ChatGPT yet. Unknown: whether ChatGPT applies the heading table and the k values reliably, and whether it reads a camera marker.
 - Camera marker HTML tool (brief item P2-1) not built. Phone or Preview markup does the job.

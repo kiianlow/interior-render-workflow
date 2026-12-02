@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.0.1
+
+Worked example only. START-HERE changes only its version number, so ChatGPT runs the same rules as 3.0.0.
+
+Why: the plan check of 19 Nov 2026 compared the worked example with the plan image and found three errors.
+
+Fixes in `test-unit-hdb-4room.md` and `test-unit-hdb-4room.json`:
+- Main Bedroom entry passage: about 1.5 m wide, not 1.0 m. The 1.0 m came from the audit brief. The extra 0.5 m is read on the Bedroom 2 side, with D8 in line with the corridor (est). From the door, the far part of W6 now shows at the right, at +17 to +22 degrees. Shot A gains it. What shot B sees is unchanged.
+- D9, the ensuite door: roughly centred on the Bath 1 plan-up wall, about 0.7 m of wall to its plan-right, not at the end. In shot A the door is now fully in frame, 0.9 to 1.7 m from the camera. The Bath 1 camera moves with the door to the middle of the near wall. The basin near the door leaves the frame, and the far end of the shower-side wall comes in.
+- Bath 2: a wall-hung D-shaped basin on the shelter-side wall, next to the door. In the doorway shot it sits beside the camera, outside the frame, so it stays out of the prompt.
+- The Bath 1 and Bath 2 prompts no longer name a vanity, a basin or a tray, since neither basin is in frame and the tray had nothing to stand on.
+- Main Bedroom shot A: the prompt states where the camera stands in the doorway, and the right wall now names its edge, since its near 1.2 m is out of frame.
+- fov.py rerun on every shot. Only the Main Bedroom, Bath 1 and Bath 2 results changed.
+
 ## 3.0.0
 
 Major version because the run sequence changed: the first room of a unit now stops for a Unit Check before rendering.

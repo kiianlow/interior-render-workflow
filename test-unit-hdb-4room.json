@@ -1,5 +1,5 @@
 {
-  "note": "Test unit geometry for fov.py. HDB 4-room BTO, 10th floor. Each room has its own origin at its plan-left, plan-down inside corner. x grows toward plan-right, y toward plan-up, metres. Printed dimensions where the brief gives them, otherwise estimates from the brief's answer key. Not yet checked against the plan image.",
+  "note": "Test unit geometry for fov.py. HDB 4-room BTO, 10th floor. Each room has its own origin at its plan-left, plan-down inside corner. x grows toward plan-right, y toward plan-up, metres. Printed dimensions where the brief gives them, otherwise estimates from the brief's answer key. Checked against the plan image on 19 Nov 2026. Its three fixes are in from 3.0.1: Main Bedroom passage about 1.5 m wide (extra width on the Bedroom 2 side, est), D9 roughly centred, Bath 2 basin next to the door.",
   "rooms": {
     "living": {
       "segments": [
@@ -18,10 +18,11 @@
     },
     "main-bedroom": {
       "segments": [
-        {"name": "D9 Bath 1 door", "wall": "plan-down", "from": [5.3, 2.73], "to": [4.5, 2.73]},
-        {"name": "Bath 1 wall, solid", "wall": "plan-down", "from": [4.5, 2.73], "to": [2.9, 2.73]},
-        {"name": "Wall shared with Bedroom 2, then RC corner, solid", "wall": "plan-up", "from": [5.5, 3.73], "to": [2.9, 3.73]},
-        {"name": "RC corner face", "from": [2.9, 3.73], "to": [2.9, 4.6], "show": false},
+        {"name": "Bath 1 wall, solid, about 0.7 m plan-right of D9", "wall": "plan-down", "from": [5.3, 2.73], "to": [4.6, 2.73]},
+        {"name": "D9 Bath 1 door, roughly centred (est 0.8 m)", "wall": "plan-down", "from": [4.6, 2.73], "to": [3.8, 2.73]},
+        {"name": "Bath 1 wall, solid", "wall": "plan-down", "from": [3.8, 2.73], "to": [2.9, 2.73]},
+        {"name": "Wall shared with Bedroom 2, then RC corner, solid", "wall": "plan-up", "from": [5.5, 4.23], "to": [2.9, 4.23]},
+        {"name": "RC corner face", "from": [2.9, 4.23], "to": [2.9, 4.6], "show": false},
         {"name": "Main body plan-up wall, solid part near the corner", "wall": "plan-up", "from": [2.9, 4.6], "to": [2.6, 4.6]},
         {"name": "W6 window, 2-leaf casement (est 1.6 m)", "wall": "plan-up", "from": [2.6, 4.6], "to": [1.0, 4.6]},
         {"name": "Main body plan-up wall, solid part at the far corner", "wall": "plan-up", "from": [1.0, 4.6], "to": [0, 4.6]},
@@ -57,7 +58,8 @@
     },
     "bath-2": {
       "segments": [
-        {"name": "Wall shared with Household Shelter", "wall": "plan-right", "from": [1.6, 2.3], "to": [1.6, 0]},
+        {"name": "Basin zone next to the door, wall-hung D-shaped basin (position est)", "wall": "plan-right", "from": [1.6, 2.3], "to": [1.6, 1.8]},
+        {"name": "Wall shared with Household Shelter", "wall": "plan-right", "from": [1.6, 1.8], "to": [1.6, 0]},
         {"name": "Plan-down wall, WC toward the plan-left end", "wall": "plan-down", "from": [1.6, 0], "to": [0, 0]},
         {"name": "Wall shared with Bath 1", "wall": "plan-left", "from": [0, 0], "to": [0, 2.3]}
       ]
@@ -96,7 +98,7 @@
     {"id": "main-bedroom-b", "room": "main-bedroom", "camera": [3.3, 3.25], "heading": "plan-left", "lens": 20, "frame": "landscape"},
     {"id": "bedroom-2", "room": "bedroom-2", "camera": [2.95, 0.15], "heading": "plan-up", "lens": 20, "frame": "landscape"},
     {"id": "bedroom-3", "room": "bedroom-3", "camera": [0.45, 0.15], "heading": "plan-up", "lens": 20, "frame": "landscape"},
-    {"id": "bath-1", "room": "bath-1", "camera": [2.0, 1.5], "heading": "plan-down", "lens": 16, "frame": "landscape"},
+    {"id": "bath-1", "room": "bath-1", "camera": [1.3, 1.5], "heading": "plan-down", "lens": 16, "frame": "landscape"},
     {"id": "bath-2", "room": "bath-2", "camera": [1.15, 2.2], "heading": "plan-down", "lens": 20, "frame": "landscape"},
     {"id": "shelter", "room": "shelter", "camera": [0.8, 1.45], "heading": "plan-down", "lens": 20, "frame": "landscape"},
     {"id": "kitchen", "room": "kitchen", "camera": [2.8, 1.35], "heading": "plan-left", "lens": 20, "frame": "landscape"},

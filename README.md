@@ -4,14 +4,14 @@ Photorealistic interior renders of Singapore homes from floor plans and referenc
 
 Architecture is locked. Interior styling changes.
 
-Current engine: version 3.0.0.
+Current engine: version 3.0.1.
 
 ## How to run
 
 1. Optional: mark the camera on the plan. A red dot where the camera stands and a red arrow for the view direction. Phone or Preview markup is enough.
 2. Open a new ChatGPT chat. Attach the floor plan or photo.
 3. Paste the kickoff below and fill the brackets.
-4. Check the first line of the reply. It must say "Engine 3.0.0 loaded". Anything else means the rules did not load (see Problems).
+4. Check the first line of the reply. It must say "Engine 3.0.1 loaded". Anything else means the rules did not load (see Problems).
 5. Unit Check. ChatGPT shows the Unit Lock (every door, opening and window), the Camera Lock and the Room Map, then stops. Compare them with the plan. Reply "go", or correct a line, for example "D4 opens into the corridor, not the living room".
 6. ChatGPT renders and shows the QC table and caption. Reply with short commands, such as "change the sofa" or "wrong angle".
 7. Next room: use the short kickoff. No new check is needed.
